@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四章　一元二次方程式｜鍾元杰老師製作</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#15374c;font-family:"Microsoft JhengHei","PingFang TC",sans-serif}
+header{background:#15374c;color:white}
+.bar,main{width:min(1120px,91%);margin:auto}
+.bar,.book,.go,.meta{display:flex;align-items:center;justify-content:space-between}
+.bar{min-height:clamp(44px,9dvh,74px);gap:10px;font-weight:bold;letter-spacing:.04em}
+.book{gap:11px;font-size:19px}
+.author{color:#baf4e4}
+main{padding:clamp(10px,calc(12dvh - 55px),84px) 0}
+.chapter{color:#086960;letter-spacing:.13em;font-weight:bold}
+h1{font-size:clamp(28px,min(4.8vw,7dvh),56px);line-height:1.25;margin:clamp(4px,1dvh,10px) 0;letter-spacing:.03em}
+p{margin:0;color:#48616e;font-size:17px;line-height:1.7}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,22px);margin-top:clamp(10px,4dvh,36px)}
+a{--tone:#00695f;--paper:#ddf4ec;display:flex;flex-direction:column;color:inherit;text-decoration:none;background:white;border:1px solid #d3e0df;border-radius:19px;overflow:hidden;box-shadow:0 5px 14px #17394c08;transition:transform .18s,box-shadow .18s}
+a:nth-child(2){--tone:#30578b;--paper:#e5edfc}
+a:nth-child(3){--tone:#92501a;--paper:#fcecd3}
+a:hover,a:focus-visible{transform:translateY(-4px);box-shadow:0 10px 25px #15374c1c;border-color:var(--tone)}
+a:focus-visible{outline:3px solid var(--tone);outline-offset:4px}
+.art{color:var(--tone);background-color:var(--paper);background-image:linear-gradient(#17394c08 1px,transparent 1px),linear-gradient(90deg,#17394c08 1px,transparent 1px);background-size:20px 20px}
+.art svg{display:block;width:100%;height:clamp(60px,calc(32dvh - 74px),176px);fill:currentColor;font:italic 24px Georgia,serif}
+.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.info{padding:clamp(10px,calc(5dvh - 16px),24px);display:flex;flex-direction:column;flex:1}
+.meta{color:#526876;font-size:15px}
+strong{font:700 25px Arial;color:var(--tone)}
+h2{font-size:clamp(19px,2vw,25px);margin:1.4dvh 0 min(3dvh,28px);line-height:1.4;text-wrap:balance}
+.go{border-top:1px solid #dfe7e7;padding-top:min(2dvh,17px);margin-top:auto;color:var(--tone);font-weight:bold}
+.go span{font:24px Arial}
+@media(max-width:850px) and (min-height:521px), (max-width:559px){
+main{max-width:610px;padding:clamp(6px,calc(10dvh - 54px),32px) 0}
+nav{grid-template-columns:1fr;gap:clamp(6px,1.5dvh,16px);margin-top:clamp(8px,2dvh,24px)}
+a{flex-direction:row}
+.art{width:31%;display:grid;align-items:center}
+.art svg{height:auto}
+.info{padding:clamp(5px,calc(5dvh - 24px),16px) 13px}
+h2{font-size:clamp(16px,2.5dvh,20px);margin:0.7dvh 0 1dvh}
+.go{padding-top:0.6dvh;font-size:15px}
+.meta{font-size:14px}
+strong{font-size:21px}
+.book{font-size:16px;gap:6px}
+.bar{font-size:14px;min-height:clamp(40px,7dvh,62px);letter-spacing:0}
+p{font-size:15px;line-height:1.45}
+}
+@media(max-height:520px){
+.bar{min-height:36px;font-size:14px}
+.book{font-size:15px}
+main{padding:5px 0}
+.chapter,p,.meta,.go{font-size:13px;line-height:1.3}
+h1{font-size:23px;margin:3px 0}
+nav{gap:7px;margin-top:7px}
+.art svg{height:clamp(35px,calc(50dvh - 130px),100px)}
+.info{padding:5px 9px}
+strong,.go span{font-size:17px}
+h2{font-size:16px;margin:4px 0;line-height:1.3}
+.go{padding-top:3px}
+}
+@media(max-width:559px) and (max-height:520px){
+.info{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:5px}
+.meta{grid-column:1/-1}
+.go{border:0;margin:auto 0;padding:0}
+.art{width:20%}
+}
+@media(min-width:560px) and (max-height:370px){
+.chapter,h1{display:inline-block;vertical-align:middle;margin-right:12px}
+.bar,main{width:96%}
+h2{font-size:15px}
+}
+@media(max-width:370px){.art{display:none}.book svg{display:none}}
+@media(prefers-reduced-motion:reduce){a{transition:none}a:hover,a:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="book"><svg width="28" height="28" viewBox="0 0 24 24" class="line" aria-hidden="true"><path d="M12 6Q7 2 1 4V19Q7 17 12 21Q17 17 23 19V4Q17 2 12 6V21"/></svg>數學 2 上</div>
+<div class="author">鍾元杰老師製作</div>
+</div></header>
+<main>
+<div class="chapter">第四章　／　類題演練本</div>
+<h1>一元二次方程式</h1>
+<p>選擇小節，再依講義頁碼找到題目，觀看教學影片或閱讀詳解。</p>
+<nav aria-label="選擇講義小節">
+<a href="./4-1 因式分解解一元二次方程式/index.html">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 300 160" text-anchor="middle">
+<text x="150" y="46" style="font-size:29px">x² − 5x + 6</text>
+<path class="line" d="M150 62L81 96m138 0-69-34M83 87l-2 9 10 1m118 0 10-1-2-9"/>
+<text x="79" y="130">(x − 2)</text><text x="221" y="130">(x − 3)</text>
+</svg></div>
+<div class="info"><div class="meta"><strong>4-1</strong>第 43～48 頁</div>
+<h2>因式分解解一元二次方程式</h2>
+<div class="go">進入講義<span aria-hidden="true">→</span></div></div></a>
+<a href="./4-2 配方法/index.html">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 300 160" text-anchor="middle">
+<rect x="94" y="24" width="112" height="112" fill="white" opacity=".65"/>
+<path d="M94 104H174V24H206V136H94Z" opacity=".16"/>
+<rect x="174" y="104" width="32" height="32" fill="#ffcf70"/>
+<path class="line" d="M94 24H206V136H94ZM174 24V136M94 104H206"/>
+<text x="134" y="73">x²</text><g style="font-size:19px"><text x="190" y="70">3x</text><text x="134" y="127">3x</text><text x="190" y="127">9</text></g>
+</svg></div>
+<div class="info"><div class="meta"><strong>4-2</strong>第 49～56 頁</div>
+<h2>配方法與公式解</h2>
+<div class="go">進入講義<span aria-hidden="true">→</span></div></div></a>
+<a href="./4-3 一元二次應用問題/index.html">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 300 160" text-anchor="middle">
+<rect x="74" y="52" width="176" height="83" opacity=".10"/>
+<path class="line" d="M74 52H250V135H74ZM74 122H87V135M74 23V39M250 23V39M74 31H122M202 31H250M48 52H64M48 135H64M56 52V73M56 112V135"/>
+<text x="162" y="38">x + 3</text><text x="56" y="100">x</text><text x="162" y="103">A = 40</text>
+</svg></div>
+<div class="info"><div class="meta"><strong>4-3</strong>第 57～60 頁</div>
+<h2>一元二次應用問題</h2>
+<div class="go">進入講義<span aria-hidden="true">→</span></div></div></a>
+</nav>
+</main>
+</body>
+</html>
