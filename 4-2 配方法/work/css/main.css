@@ -162,3 +162,41 @@ button:disabled{cursor:default}
 }
 @media(max-width:382px){.controls svg{display:none}}
 
+/* 第 50 頁｜逐項對照完全平方公式 */
+dialog.comparison{width:min(940px,95vw)}
+.comparison .origin{padding:14px 24px}
+.comparison .solution{background:white;padding:0;scroll-margin-top:74px}
+.comparison .solution>strong{display:block;padding:12px 16px;background:#e4f5ee;border-radius:10px 10px 0 0}
+.sqrow{display:grid;grid-template-columns:32px 1fr 1fr;gap:12px;align-items:center;border-top:1px solid #dce6e6;padding:14px 22px}
+.sqnum{display:grid;place-items:center;background:#e6f2f1;color:#076759;width:30px;height:30px;border-radius:50%;font-weight:bold}
+.sqmath{font:24px/1.55 Cambria,"Times New Roman",serif;text-align:center}
+.sqmath .termA{color:#235abc;font-weight:600}
+.sqmath .termB{color:#af4909;font-weight:600}
+.sqmath strong{color:#006659;font:inherit;font-weight:bold}
+.sqwhy{border-left:2px solid #dbe8e7;padding-left:19px}
+.sqwhy h4{margin:0 0 3px;color:#086858;font-size:16px}
+.sqwhy p{font-size:15px;color:#36526a;line-height:1.65}
+.match{display:inline-grid;grid-template-columns:repeat(5,auto);align-items:center;gap:5px 12px}
+.match>span:nth-child(n+6){border-top:1px solid #c6dbde}
+.sqrow:last-child{background:#e9f7f2}
+.sqrow:last-child .sqnum{background:#087665;color:white}
+@media(max-width:820px){
+.sqrow{grid-template-columns:28px 1fr;padding:15px 13px;gap:9px}
+.sqmath{font-size:21px}.sqwhy{grid-column:2;padding:0;border:none}
+.sqnum{width:26px;height:26px}.match{column-gap:7px}
+.comparison .quiz{padding:13px}.comparison .origin{padding:12px 15px}
+.comparison .quiz .sqrow{padding:14px 4px}
+}
+@media(max-width:375px){.sqmath{font-size:18px}.sqwhy{grid-column:1/-1}}
+
+.sqmath img{margin:auto;max-width:100%;height:auto}
+.sqmath .rat{line-height:1.15}
+.sqwhy .move{display:flex;align-items:center}
+.comparison .sqmath em{color:#bf2331;font-style:normal;font-weight:bold}
+.sqmath{min-width:0}
+.comparison .sqrow{grid-template-columns:32px minmax(0,1.06fr) minmax(0,1fr)}
+@media(max-width:820px){.comparison .sqrow{grid-template-columns:28px minmax(0,1fr)}}
+
+.sqcue{display:block;color:#a34909;font-weight:bold;margin-top:5px}
+
+.boxOrder{padding:16px;text-align:center;color:#006559;font-weight:bold}

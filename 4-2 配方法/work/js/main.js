@@ -63,6 +63,7 @@ function formula(s){if(s.parts)return s.parts.map((x,n)=>'<img width="225" src="
 function show(i,movie){
  const u=data[i];dialog.classList.toggle('movie',movie);
  $("#dialogtitle").textContent=u.name+'｜'+(movie?'教學影片':'詳解');
+ dialog.classList.toggle('comparison',!!u.compare&&!movie)
  if(movie){
  content.innerHTML='<video playsinline aria-label="'+u.name+' 教學影片"></video><div class="transport"><button id="pause">播放</button><input id="seek" aria-label="播放進度" type="range" min="0" max="100" step="0.1" value="0"><span id="elapsed"></span><button id="full">全螢幕</button></div><div class="jump"><button id="prev">上一步</button><span></span><button id="next">下一步</button></div><div id="caption" aria-live="polite"></div>';
  const v=$('video');
@@ -92,7 +93,7 @@ function show(i,movie){
  $('#prev').onclick=()=>seek(-1);$('#next').onclick=()=>seek(1);
  v.ontimeupdate=update;v.onseeked=update;update();v.play().catch(()=>{});
  }else{
- content.innerHTML='<div class="origin"><img width="'+u.ow+'" src="'+u.orig+'" alt="'+u.instruction+u.problem+'"></div>'+u.steps.map((s,j)=>'<div class="step"><span class="num">'+(j+1)+'</span><div><h3>'+s.title+'</h3>'+formula(s)+move(s)+'<p>'+s.desc+'</p></div></div>').join('')
+ content.innerHTML='<div class="origin"><img width="'+u.ow+'" src="'+u.orig+'" alt="'+u.instruction+u.problem+'"></div>'+(u.compare?Practice.details(u,activePage):u.steps.map((s,j)=>'<div class="step"><span class="num">'+(j+1)+'</span><div><h3>'+s.title+'</h3>'+formula(s)+move(s)+'<p>'+s.desc+'</p></div></div>').join(''))
  }
  dialog.showModal();dialog.scrollTop=0
 }
@@ -152,16 +153,83 @@ function pack(task,eq,answer,steps,...wrong){
  for(let i=3;i;i--){let j=rand(i+1);[opts[i],opts[j]]=[opts[j],opts[i]]}
  return {task,eq,answer,steps,opts}
 }
+
+// 配方填空先分辨和、差的平方，再用正數 b 對照各項。
+function guidedRow(j,math,title,why){
+ return '<div class="sqrow"><span class="sqnum">'+j+'</span><div class="sqmath">'+math+'</div><div class="sqwhy"><h4>'+title+'</h4><p>'+why+'</p></div></div>'
+}
+function compareSquare(signed,d,context=null){
+ const n=abs(signed),op=signed<0?'−':'+',word=signed<0?'減':'加'
+ const c=frac(n,d),b=frac(n,2*d),v=frac(n*n,4*d*d)
+ const x='<i>x</i>',a='<i>a</i>',B='<i>b</i>'
+ const blue=t=>'<span class="termA">'+t+'</span>',orange=t=>'<span class="termB">'+t+'</span>'
+ const X=blue(x),A=blue(a),H=orange(b),T=orange(B)
+ const sq=b.includes('<')?'('+H+')²':H+'²'
+ const lhs=x+'² '+op+' '+coef(n,d)+x
+ const row=(j,...args)=>guidedRow(j+(context?.before.length||0),...args)
+ const line=(u,w,z)=>'<span>'+u+'²</span><span>'+op+'</span><span>2 × '+u+' × '+w+'</span><span>+</span><span>'+z+'</span>'
+ const match='<div class="match">'+line(X,H,'□')+line(A,T,T+'²')+'</div>'
+ return '<div class="sqwork">'+(context?context.before.join(''):'')+
+ row(1,'('+A+' '+op+' '+T+')² = '+A+'² '+op+' 2'+A+T+' + '+T+'²','先看中間的符號','現在的中間項是 '+op+coef(n,d)+'x，所以選用'+(signed<0?'差':'和')+'的平方公式。保留'+word+'號，接著把 '+c+' 拆成兩個數相乘。')+
+ row(2,c+' ÷ 2 = '+(d>1?c+' × '+frac(1,2)+' = ':'')+H+'<br>'+c+x+' = 2 × '+X+' × '+H,'為什麼要拆出 2？','展開時，a 乘以 '+op+'b 和 '+op+'b 乘以 a 各出現一次，合起來就是 '+op+'2ab。所以要把 '+c+' 寫成 2 × '+b+'。')+
+ row(3,match,'把原式和公式上下對齊',(context?'先只看左式，用 □ 標出要補的數。':'上面是改寫後的題目，下面是公式。')+'藍色對應 a，橘色對應 b，最後的 □ 正好對應 b²。')+
+ row(4,A+' = '+X+'　'+T+' = '+H,'找出 a 和 b','第一項 x² 對應 a²，取 a = x。中間的 2 × x × '+b+' 對應 2 × a × b，所以 b = '+b+'。')+
+ row(5,'□ = '+T+'² = '+sq+' = <strong>'+v+'</strong>','空格要填 b²','最後一項來自兩個括號的末項相乘。'+(signed<0?'負數乘負數得正，':'')+(n===2*d?'這裡 1 × 1 = 1。雖然數值相同，方框代表的仍是 b²。':'所以要填 '+b+' × '+b+'，不能只填 '+b+'。'))+
+ (context?context.after.join(''):row(6,lhs+' + '+v+'<wbr> = ('+x+' '+op+' '+b+')²','寫成完全平方式','把 a 和 b 放回 (a '+op+' b)²。展開檢查，中間項是 '+op+'2 × x × '+b+' = '+op+coef(n,d)+'x，與整理後的中間項相同。'))+'</div>'
+}
+function details(u,page){
+ const [at,n,d]=u.compare
+ if(page===50){
+  const body=compareSquare(n,d),last=u.steps[u.steps.length-1]
+  return last.desc.includes('依序填')?body+'<p class="boxOrder">依照兩個空格的順序，先填 '+frac(n*n,4*d*d)+'，再填 '+frac(abs(n),2*d)+'。</p>':body
+ }
+ const pretty=text=>text.replace(/(\d+)\/(\d+)/g,(_,n,d)=>frac(+n,+d))
+ const make=(s,j)=>guidedRow(j,formula(s),pretty(s.title),pretty(s.desc)+(s.cue?'<span class="sqcue">'+pretty(s.cue)+'</span>':''))
+ const before=u.steps.slice(0,at).map((s,j)=>make(s,j+1))
+ const after=u.steps.slice(at+6).map((s,j)=>make(s,j+at+6))
+ return compareSquare(n,d,{before,after})
+}
+// 先把首項係數化為 1，再依整理後的符號套用同一份配方說明。
+function guidedSolution(a,b,c,answer,mode){
+ const n=b*Math.sign(a),d=abs(a),lhs=poly(d,n,0,d)
+ const before=[],after=[]
+ const lead=(...args)=>before.push(guidedRow(before.length+1,...args))
+ const tail=(...args)=>after.push(guidedRow(before.length+6+after.length,...args))
+ const symbol=mode==='findP',value=symbol?'−p':frac(-c,a)
+ const h=frac(n,2*d),k=frac(b*b,4*d*d),D=b*b-4*a*c
+ const sq='(x'+add(n,2*d)+')²'
+ const q=symbol?k+' − p':frac(D,4*d*d)
+ if(a!==1&&mode!=='rhsA')lead('x²'+sign(n)+coef(n,d)+'x'+add(c*Math.sign(a),d)+' = 0','先整理二次項','每一項都除以 '+frac(a)+'，讓 x² 的係數變成 1。')
+ if(mode==='rhsA')lead(lhs+' = '+value,'整理二次項','常數已在右邊。把等號兩邊每一項都除以 '+frac(a)+'，讓 x² 的係數變成 1。')
+ else lead(lhs+' = '+value,mode==='direct'?'觀察左式':'先分開常數項',mode==='direct'?'常數已在右邊，直接看左邊的一次項。':'常數移到右邊時變號，'+(symbol?'＋p → −p':add(c*Math.sign(a),d)+' → '+add(-c*Math.sign(a),d))+'。')
+ tail(lhs+' <em>+ '+k+'</em><wbr> = '+value+' <em>+ '+k+'</em>','等號兩邊都要補','左邊多了 '+k+'，右邊也要加上 '+k+'，等式才會成立。')
+ tail(sq+' = '+q,'配成完全平方式','左邊依照公式合併，括號內保留原來的符號。右邊'+(symbol?'把常數寫在前面。':'算出 '+value+' + '+k+' = '+q+'。'))
+ if(symbol){
+  tail(q+' = '+(-c),'對照題目','兩個平方的左式相同，比較右邊的數。')
+  tail('p = '+k+' − '+(-c)+' = '+answer,'移項求 p','把 −p 移到右邊變成 +p，再把右邊的常數移到左邊。')
+ }else if(mode==='sum'||mode==='findPK'){
+  tail('p = '+h+'，'+(mode==='sum'?'q':'k')+' = '+q,'對照題目中的括號','題目寫成 (x + p)²，p 要連同括號中的正負號一起讀。')
+  if(mode==='sum')tail('p + q = '+h+' + '+q+' = '+answer,'算出題目要的和','用剛才找到的 p 和 q 相加。')
+ }else if(D<0)tail('無實數解','判斷平方的範圍','實數的平方至少是 0，右邊卻是負數。')
+ else{
+  const v=roots(0,D,2*d).slice(4).replace(/^([^或]+) 或 .+$/,'± $1')
+  tail('x'+add(n,2*d)+' = '+v,'取平方根',D?'右邊是正數，開平方時要保留正、負兩種可能。':'只有 0 的平方等於 0，所以括號內必須等於 0。')
+  tail(answer,'移項求解','括號裡的常數移到右邊要變號，'+add(n,2*d)+' → '+add(-n,2*d)+'。')
+ }
+ return compareSquare(n,d,{before,after})
+}
 function fill(t){
  let d=t.startsWith('frac')?pick([2,3,4,5]):1
  let b=(t.startsWith('even')?pick([4,6,8,10,12,14]):d===1?pick([1,3,5,7,9,11]):pick([1,2,3,4,5].filter(n=>gcd(n,d)===1)))*(t.endsWith('-')?-1:1)
  let half=frac(b,2*d),v=frac(b*b,4*d*d),lhs=poly(d,b,0,d)
- return pack('□ 中應填入哪個數，才能配成完全平方式？',lhs+' + □',v,
+ const quiz=pack('□ 中應填入哪個數，才能配成完全平方式？',lhs+' + □',v,
  ['一次項係數取一半，'+frac(b,d)+' ÷ 2 = '+half,'把這個數平方，('+half+')² = '+v,lhs+' + '+v+' = (x'+add(b,2*d)+')²'],
- [half,'這是括號裡的數。空格要填它的平方，還要再乘一次自己。'],
+ [half,'你已經找到括號裡的常數了。對照公式，空格是 b²，還要把這個數平方。'],
  [frac(b*b,d*d),'你可能直接把一次項係數平方了。展開時中間項有兩份，係數要先除以 2。'],
  [frac(b*b,2*d*d),'先平方再除以 2，只除了一次 2。取半後平方時，分母的 2 也要平方。'],
  ['−'+v,'負數乘以自己會變成正數，別把負號留在平方的結果。'])
+ quiz.comparison=compareSquare(b,d)
+ return quiz
 }
 function sqrtQ(t){
  let a=t==='negLinear'?-pick([2,3]):t==='linear'?pick([2,3,4]):t==='scaled'||t==='square'?pick([2,3,4,5]):1
@@ -177,19 +245,23 @@ function sqrtQ(t){
 }
 function param(t){
  let h=t==='sum'?pick([-2,-1,1,2]):(t==='findP'?-1:1)*pick([1,2,3,4]),k=pick([2,3,5,6,7,8,10].filter(x=>x!==h*h&&x!==2*h*h)),c=h*h-k
- if(t==='findP')return pack('配方後為 '+bracket(1,h)+' = '+k+'，求 p。',poly(1,2*h,0)+' + p = 0',frac(c),
+ if(t==='findP'){const result=pack('配方後為 '+bracket(1,h)+' = '+k+'，求 p。',poly(1,2*h,0)+' + p = 0',frac(c),
  ['把平方展開，'+poly(1,2*h,h*h)+' = '+k,'把 '+k+' 移到左邊，p = '+h*h+' − '+k+' = '+frac(c)],
  [frac(h*h),'這是展開括號的常數，還要把右邊的 '+k+' 移回左邊。'],[frac(k-h*h),'減法順序顛倒了。要從左邊的常數減掉右邊的數。'],[frac(h*h+k),'右邊的正數移到左邊時要變成減法。'])
+ result.comparison=guidedSolution(1,2*h,-k,result.answer,t)
+ return result}
  let sum=t==='sum',a=sum?pick([2,3]):1
  
  c=h*h-k
  let f=(p,q)=>sum?frac(p+q):'p = '+frac(p)+'，k = '+frac(q)
- return pack('化成 (x + p)² = '+(sum?'q，求 p + q。':'k，求 p 和 k。'),poly(a,2*a*h,a*c)+' = 0',f(h,k),
+ const result=pack('化成 (x + p)² = '+(sum?'q，求 p + q。':'k，求 p 和 k。'),poly(a,2*a*h,a*c)+' = 0',f(h,k),
  [(a>1?'各項除以 '+a+'，再':'')+'移項，'+poly(1,2*h,0)+' = '+frac(-c),'p = '+frac(2*h)+' ÷ 2 = '+frac(h)+'，('+frac(h)+')² = '+h*h,poly(1,2*h,0)+' + '+h*h+' = '+frac(-c)+' + '+h*h,bracket(1,h)+' = '+k+(sum?'，所以 p + q = '+frac(h)+' + '+k+' = '+frac(h+k):'')],
  [f(-h,k),'比較括號裡的符號。這一步還沒有把 p 移到右邊，應保留一次項係數的正負號。'],
  [f(h,-c),'左邊補了 '+h*h+'，右邊也要補上同一個數，等式才成立。'],
  [f(h,h*h+c),'常數移到右邊時要變號，再加上配方補的數。'],
  [f(2*h,k),'展開 (x + p)² 的一次項係數是 2p，還要除以 2 才得到 p。'],[f(0,k),'你可能只算出 q，最後還要把 p 加回來。'],[f(h,0),'你可能只算出 p，還要加上等號右邊的 q。'])
+ result.comparison=guidedSolution(a,2*a*h,a*c,result.answer,t)
+ return result
 }
 
 const pools={}
@@ -286,6 +358,7 @@ function next(page,i){
  const choices=all.filter(x=>!last.includes(x.join()))
  const abc=pick(choices.length?choices:all)
  q=solve(t,page===54||page===55||page===56&&i>=5,abc)
+ if(page===51||page===52||page===53||page===56&&i<5)q.comparison=guidedSolution(...abc,q.answer,t)
  q.id=abc.join()
  }
  history.set(key,[...old,q.id||q.task+q.eq].slice(-7))
@@ -296,6 +369,7 @@ function open(i){
  const page=activePage
  let count=0
  dialog.classList.remove('movie')
+ dialog.classList.toggle('comparison',!!data[i].compare)
  $('#dialogtitle').textContent=data[i].name+'｜類題練習'
  function renderQ(){
  const q=next(page,i)
@@ -305,8 +379,8 @@ function open(i){
  buttons.forEach((btn,j)=>{btn.disabled=true;if(q.opts[j].ok)btn.classList.add('right')})
  help.hidden=true
  reply.className='reply solution'
- reply.innerHTML='<strong>'+(correct?'答對了！':'正確答案為 '+ 'ABCD'[q.opts.findIndex(o=>o.ok)]+'　')+q.answer+'</strong><ol>'+q.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
- reply.scrollIntoView({block:'nearest'})
+ reply.innerHTML='<strong>'+(correct?'答對了！':'正確答案為 '+ 'ABCD'[q.opts.findIndex(o=>o.ok)]+'　')+q.answer+'</strong>'+(q.comparison||'<ol>'+q.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>')
+ reply.scrollIntoView({block:q.comparison?'start':'nearest'})
  }
  buttons.forEach((btn,j)=>btn.onclick=()=>{
  const o=q.opts[j]
@@ -324,7 +398,7 @@ function open(i){
  renderQ()
  dialog.showModal()
 }
-return {open,next}
+return {open,next,details}
 })()
 $('#lessons').addEventListener('click',e=>{
  const b=e.target.closest('[data-practice]')
