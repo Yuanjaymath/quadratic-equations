@@ -137,3 +137,79 @@ article.single.longline .controls{margin:18px 0 4px}
 @media(min-width:1021px){article.wide.single.longline:has(.reading) .row{flex-wrap:nowrap}article.wide.single.longline:has(.reading) .controls{margin:0}}
 @media(max-width:720px){.reading img{width:min(100%,425px)}.reading{width:100%}}
 @media(max-width:650px) and (orientation:portrait){#caption img[src*="page59/"]{max-height:97px;max-width:100%}}
+
+.controls:has(.practice43){gap:6px}
+.controls:has(.practice43) button{padding:8px 9px;white-space:nowrap;gap:4px;font-size:14px}
+button.practice43{background:#edf2ff;color:#304f91;border-color:#c5d2f4}
+button.practice43:hover{background:#dae6ff}
+.row:has(.practice43){flex-wrap:wrap;padding:12px 0}
+.row:has(.practice43) .controls{margin-left:auto}
+.quiz43{padding:18px 24px 22px}
+.qbar,.actions43{display:flex;align-items:center;gap:9px}
+.qbar{justify-content:space-between;color:var(--muted);font-size:14px}
+.qbar b{background:#eaf0ff;border-radius:6px;padding:3px 10px;color:#304f91;white-space:nowrap}
+.qstem{margin:16px 0}
+.qstem h3{background:none;color:var(--ink);padding:0;font-size:19px}
+.qmath{font:24px/1.5 Cambria,serif;text-align:center;background:#f1f6f7;border-radius:10px;padding:13px 5px;margin-top:12px}
+.choices43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices43 button{justify-content:flex-start;gap:12px;padding:13px;text-align:left;font-size:18px;color:var(--ink);font-weight:500;border-color:#cbd9df;min-height:62px;overflow-wrap:anywhere}
+.choices43 b{background:#eef3f6;border-radius:8px;min-width:32px;line-height:32px;text-align:center;font:600 16px/32px Arial;color:#415f74}
+.choices43 button:disabled{opacity:1;background:white}
+.choices43 button.right{background:#e9f8ef;border-color:#16836b}
+.choices43 button.miss{background:#fff1e9;border-color:#c05a2d}
+.choices43 .right b,.next43{background:var(--green);color:white}
+.choices43 .miss b{background:#a0441e;color:white}
+.report43:not(:empty),.steps43{margin-top:16px;padding:14px 16px;border-radius:10px;background:#fff3e8;color:#863d18}
+.report43.success:not(:empty),.steps43{background:#edf8f3;color:#095c4b}
+.report43 p,.steps43 li{margin-top:5px;color:var(--ink);overflow-wrap:anywhere}
+.actions43{margin-top:18px;justify-content:flex-end}
+.actions43 button{scroll-margin-top:78px}
+.next43:hover{background:#005e50}
+.steps43 ol{margin:9px 0 0;padding-left:24px}
+@media(max-width:620px){
+ .row:has(.practice43){flex-direction:column;align-items:stretch}
+ .row:has(.practice43) .controls{margin:0 0 4px;width:100%}
+ .controls:has(.practice43) button{flex:1;padding:8px 3px}
+ .choices43{grid-template-columns:1fr;gap:7px}
+ .choices43 button{min-height:46px;padding:8px 11px;font-size:17px}
+ .choices43 b{min-width:28px;line-height:28px}
+ .quiz43{padding:13px}
+ .qbar{font-size:12px;gap:4px}
+ .qstem{margin:12px 0}
+ .qstem h3{font-size:17px}
+ .qmath{font-size:21px;padding:6px}
+ .actions43{gap:5px;margin-top:12px}
+ .actions43 button{flex:1;padding:6px 2px}
+ .report43:not(:empty),.steps43{font-size:15px;padding:10px 12px;margin-top:10px}
+}
+@media(max-width:375px){.controls:has(.practice43) svg{display:none}.qbar b{padding:2px 4px}.qbar{font-size:11px}}
+
+
+.report43 .notice{color:#734329;font-size:15px;margin:5px 0 10px}
+.report43 .reason{display:block;border-top:1px solid #efd4bc;padding-top:9px}
+.qmath,.steps43,.report43{overflow-wrap:anywhere}
+@media(max-width:620px){
+  .row:has(.practice43) img{align-self:flex-start}
+  .report43 .notice{font-size:14px}
+  .qmath{font-size:clamp(17px,5vw,21px)}
+  .actions43 button{white-space:nowrap}
+}
+.quiz43 .ratio{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font:normal 0.9em/1.1 Cambria,serif;margin:2px .1em;min-width:.8em}
+.quiz43 .ratio span:first-child{border-bottom:1.4px solid currentColor;padding:0 .1em .07em}
+.quiz43 .ratio span+span{padding-top:.07em}
+.quiz43 .choices43 button>span{min-width:0}
+
+
+.quiz43 .qstem h3{font-weight:600;line-height:1.75}
+.quiz43 .qmath{padding:5px}
+.quiz43 button:focus-visible{outline:3px solid #e19325;outline-offset:2px}
+.quiz43 .report43:empty{display:none}
+.quiz43 .choices43 button span{line-height:1.45}
+.quiz43 .steps43 li{margin-top:10px}
+.quiz43 .steps43[hidden],.quiz43 .actions43 button[hidden]{display:none}
+.quiz43 .actions43 button{white-space:nowrap}
+@media(max-width:620px){.quiz43 .qstem h3{font-size:16px}.quiz43 .qmath svg{max-height:123px}.quiz43 .actions43 button{font-size:14px}}
+@media(max-width:390px){.controls:has(.practice43) svg{display:none}.controls:has(.practice43) button{padding:7px 2px}}
+@media(min-width:1021px){article.wide.single.longline:has(.reading) .row{flex-wrap:wrap}article.wide.single.longline:has(.reading) .controls{margin-left:auto}}
+@media(min-width:1021px){article.single:not(.wide):has(.practice43){display:flex;flex-direction:column}article.single:not(.wide):has(.practice43) .row{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:0}}
+

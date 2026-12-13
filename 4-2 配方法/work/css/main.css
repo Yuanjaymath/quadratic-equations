@@ -120,3 +120,45 @@ button:disabled{cursor:default}
 @media(max-width:620px){.pages{margin:12px 0;gap:0}.pages span{display:none}.pages div{gap:4px}.pages a{font-size:15px;min-height:38px;min-width:0;border-radius:7px}.section{flex-wrap:wrap}#pager{font-size:14px;gap:6px}#pager a{padding:6px 10px}.section h2{font-size:18px}.wide.single .controls{margin-bottom:0}#caption{min-height:132px}.step>div{width:calc(100% - 38px)}}
 @media(max-width:525px){.longline .row{flex-direction:column;align-items:start;padding:14px 0}.longline .controls{width:100%}.longline button{flex:1}.dialogtop h2{font-size:16px}}
 .pages div{min-width:0}@media(max-width:620px){.pages a{width:auto;flex:1 1 0}}
+
+/* 原題旁的類題練習 */
+.controls [data-practice]{color:#374d96;background:#f0f3ff;border-color:#c9d5f2}
+.controls [data-practice]:hover{background:#dee8ff}
+.row{flex-wrap:wrap;padding:13px 0}
+.row .controls{margin-left:auto;flex-wrap:wrap;gap:7px}
+.row .controls button{padding:8px 10px}
+.quiz{padding:22px 26px 24px}
+.qtop,.qfoot{display:flex;align-items:center;gap:12px;color:#506979;font-size:14px}
+.qtop b{background:#e2f4ef;color:#066759;border-radius:6px;padding:3px 10px}
+.quiz>p{margin:16px 0 12px;font-weight:600;font-size:18px}
+.qeq{font:26px/1.5 Cambria,serif;background:#f2f7fa;border-radius:12px;text-align:center;padding:20px 6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.opts button{color:#173448;justify-content:flex-start;padding:13px 12px;min-height:65px;font:19px Cambria,"Microsoft JhengHei",serif;text-align:left;gap:12px;line-height:1.45}
+.opts button b{font:600 15px/30px Arial;border-radius:50%;background:#eaf1f4;text-align:center;width:30px;flex:none}
+.opts button:disabled{opacity:1}
+.opts button.right{background:#e1f8ed;border-color:#07836c}
+.opts button.right b,.another{color:white;background:#087665}
+.opts button.wrong{background:#fff3ec;border-color:#dc9061}
+.opts button.wrong b{background:#ad4a19;color:white}
+.reply:not(:empty){padding:16px;border-radius:12px;line-height:1.85}
+.reply ol{padding-left:26px;margin:8px 0 0}
+.reply li+li{margin-top:5px}
+.reply strong{font-size:18px}
+.reply em{color:#b52732;font-style:normal;font-weight:bold}
+.solution{background:#edf9f5}
+.solution strong{color:#076451}
+.retry{color:#753413;background:#fff4e9}
+.qfoot{justify-content:space-between;margin-top:20px}
+.another{margin-left:auto}
+.another:hover{background:#005e50}
+.rat{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.2;font-size:.9em;margin:0 2px}
+.rat>span:first-child{border-bottom:1.4px solid;padding:0 3px 2px}
+.rat>span+span{padding-top:2px}
+@media(max-width:620px){
+.quiz{padding:16px}.opts{grid-template-columns:1fr;gap:9px;margin:14px 0}.opts button{min-height:49px;padding:8px 12px}
+.quiz>p{font-size:16px}.qeq{font-size:22px;padding:14px 3px}
+.qfoot button{padding:8px;font-size:14px}
+.row .controls{width:100%;gap:5px;margin:10px 0 0}.row .controls button{flex:auto;font-size:14px;padding:8px 5px}
+}
+@media(max-width:382px){.controls svg{display:none}}
+
