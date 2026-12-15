@@ -400,49 +400,36 @@ lessons[56] = {
       "steps": [
         {
           "eq": "5x^2+4x-2=0",
-          "title": "觀察二次項係數",
-          "desc": "先把常數項和含 x 的項分開。",
+          "title": "看二次項係數",
+          "desc": "二次項係數是 5。",
+          "alt": "先看二次項係數，連同符號一起看，是五。",
+          "prompt": "",
           "start": 0,
           "reveal": 0,
+          "img": "work/solutions/page56/04-new00.png",
+          "width": 171
+        },
+        {
+          "eq": "x^2+\\frac{4}{5}x-\\frac{2}{5}=0",
+          "title": "等式兩邊同除以 5",
+          "desc": "每一項都要除，二次項係數變成 1。",
+          "alt": "等式兩邊每一項都除以五，讓二次項係數變成一。左邊的常數項變成負五分之二。",
           "prompt": "",
-          "alt": "這題用配方法。先看二次項，係數是五。我們要先把它整理成一。",
-          "img": "work/solutions/page56/04-01.png",
-          "width": 191
-        },
-        {
-          "eq": "5x^2+4x=2",
-          "title": "減 2 移到右邊",
-          "desc": "減變加，其餘各項保留。",
-          "cue": "－2 → ＋2",
-          "start": 6.91,
-          "reveal": 9.24,
-          "prompt": "先把常數項移到哪裡？",
-          "alt": "減二移到右邊，變成加二。右邊就等於二。",
-          "img": "work/solutions/page56/04-02.png",
-          "width": 146
-        },
-        {
-          "eq": "5\\left(x^2+\\frac{4}{5}x\\right)=2",
-          "title": "提出 5",
-          "desc": "括號展開要能還原左式。",
-          "start": 13.83,
-          "reveal": 17.06,
-          "prompt": "怎麼讓括號內的二次項係數變成一？",
-          "alt": "左邊提出五，原本一次項的係數是四，在括號裡變成五分之四。",
-          "img": "work/solutions/page56/04-03.png",
-          "width": 175
+          "start": 4.11,
+          "reveal": 4.11,
+          "img": "work/solutions/page56/04-new01.png",
+          "width": 157
         },
         {
           "eq": "x^2+\\frac{4}{5}x=\\frac{2}{5}",
-          "title": "把乘數移到右邊",
-          "desc": "整個括號的乘數移項變除數。",
-          "cue": "× 5 → ÷ 5",
-          "start": 22.54,
-          "reveal": 25.13,
-          "prompt": "移過等號，運算怎麼變？",
-          "alt": "乘五移到右邊，改成除以五。二除以五，得到五分之二。",
-          "img": "work/solutions/page56/04-04.png",
-          "width": 128
+          "title": "將常數項移到右邊",
+          "desc": "減五分之二變成加五分之二。",
+          "alt": "減五分之二移到右邊，變成加五分之二。",
+          "prompt": "",
+          "start": 11.61,
+          "reveal": 11.61,
+          "img": "work/solutions/page56/04-new02.png",
+          "width": 118
         },
         {
           "eq": "(a+b)^2=a^2+2ab+b^2",
@@ -452,8 +439,8 @@ lessons[56] = {
           "prompt": "",
           "img": "work/solutions/page56/04-05.png",
           "width": 300,
-          "start": 30.77,
-          "reveal": 30.77
+          "start": 15.878,
+          "reveal": 15.878
         },
         {
           "eq": "\\frac{4}{5}\\div 2=\\frac{2}{5}",
@@ -463,8 +450,8 @@ lessons[56] = {
           "prompt": "為什麼要除以二？",
           "img": "work/solutions/page56/04-06.png",
           "width": 300,
-          "start": 40.76,
-          "reveal": 42.67
+          "start": 25.868,
+          "reveal": 27.778
         },
         {
           "eq": "x^2+2\\times x\\times \\frac{2}{5}+\\Box",
@@ -474,8 +461,8 @@ lessons[56] = {
           "prompt": "",
           "img": "work/solutions/page56/04-match2.png",
           "width": 300,
-          "start": 50.43,
-          "reveal": 50.43
+          "start": 35.538,
+          "reveal": 35.538
         },
         {
           "eq": "a^2+2\\times a\\times b+b^2",
@@ -485,8 +472,8 @@ lessons[56] = {
           "prompt": "",
           "img": "work/solutions/page56/04-match3.png",
           "width": 300,
-          "start": 58.09,
-          "reveal": 58.09
+          "start": 43.198,
+          "reveal": 43.198
         },
         {
           "eq": "a=x\\quad b=\\frac{2}{5}",
@@ -496,8 +483,8 @@ lessons[56] = {
           "prompt": "哪個數對應 B？",
           "img": "work/solutions/page56/04-match4.png",
           "width": 300,
-          "start": 68.36,
-          "reveal": 70.12
+          "start": 53.468,
+          "reveal": 55.228
         },
         {
           "eq": "\\Box=b^2=(\\frac{2}{5})^2=\\frac{4}{25}",
@@ -507,8 +494,8 @@ lessons[56] = {
           "prompt": "方框要填什麼？",
           "img": "work/solutions/page56/04-match5.png",
           "width": 300,
-          "start": 76.08,
-          "reveal": 77.88
+          "start": 61.188,
+          "reveal": 62.988
         },
         {
           "eq": "x^2+\\frac{4}{5}x+\\frac{4}{25}=\\frac{2}{5}+\\frac{4}{25}",
@@ -516,13 +503,13 @@ lessons[56] = {
           "desc": "左邊加 4/25，右邊也要加 4/25，等式才會成立。",
           "prompt": "左邊補上這個數，右邊呢？",
           "alt": "為了讓等式成立，右邊也要加上二十五分之四。看看兩邊紅色的數字，它們是一樣的。",
-          "start": 85.79,
-          "reveal": 93.03,
+          "start": 70.898,
+          "reveal": 78.138,
           "extra": [
             {
               "title": "左邊先補上平方數",
               "desc": "想一想，右邊該加多少？",
-              "start": 88.52,
+              "start": 73.628,
               "eq": "x^2+\\frac{4}{5}x+\\frac{4}{25}=\\frac{2}{5}+?",
               "alt": "左邊多加了二十五分之四。右邊要補多少呢？",
               "width": 224,
@@ -538,13 +525,13 @@ lessons[56] = {
           "desc": "右邊先通分成分母 25，再相加。",
           "prompt": "左邊三項可以合成什麼？",
           "alt": "再看右邊，右邊先通分，分母用二十五。五分之二加二十五分之四，得到二十五分之十四。",
-          "start": 100.69,
-          "reveal": 108.38,
+          "start": 85.798,
+          "reveal": 93.488,
           "extra": [
             {
               "title": "左邊寫成括號的平方",
               "desc": "括號裡用一次項係數的一半。",
-              "start": 103.13,
+              "start": 88.238,
               "eq": "(x+\\frac{2}{5})^2=\\frac{2}{5}+\\frac{4}{25}",
               "alt": "對照剛才的公式，左邊就是 x 加五分之二，整個括號的平方。",
               "width": 192,
@@ -558,8 +545,8 @@ lessons[56] = {
           "eq": "x+\\frac{2}{5}=\\pm\\sqrt{\\frac{14}{25}}",
           "title": "取正、負平方根",
           "desc": "正數有兩個互為相反數的平方根。",
-          "start": 116.63,
-          "reveal": 119.2,
+          "start": 101.738,
+          "reveal": 104.308,
           "prompt": "平方解開，有幾種可能？",
           "alt": "先把括號當成一個數。這個數的平方是二十五分之十四，取平方根時，記得寫正負號。",
           "img": "work/solutions/page56/04-09.png",
@@ -569,8 +556,8 @@ lessons[56] = {
           "eq": "x+\\frac{2}{5}=\\pm\\frac{\\sqrt{14}}{5}",
           "title": "化簡平方根",
           "desc": "分子、分母分別開根號。",
-          "start": 127.15,
-          "reveal": 127.15,
+          "start": 112.258,
+          "reveal": 112.258,
           "prompt": "",
           "alt": "分母是二十五，開根號得到五。分子保留在根號裡。化簡後就是正負五分之根號十四。",
           "img": "work/solutions/page56/04-10.png",
@@ -581,8 +568,8 @@ lessons[56] = {
           "title": "加 2/5 移到右邊",
           "desc": "加變減，其餘各項保留。",
           "cue": "＋2/5 → －2/5",
-          "start": 135.64,
-          "reveal": 137.96,
+          "start": 120.748,
+          "reveal": 123.068,
           "prompt": "最後，如何留下 x？",
           "alt": "加五分之二移到右邊，變成減五分之二。得到 x 等於負五分之二，正負五分之根號十四。",
           "img": "work/solutions/page56/04-11.png",
@@ -592,20 +579,20 @@ lessons[56] = {
           "eq": "x=\\frac{-2\\pm\\sqrt{14}}{5}",
           "title": "整理成同分母",
           "desc": "分母相同，分子合在一起寫。",
-          "start": 145.84,
-          "reveal": 145.84,
+          "start": 130.948,
+          "reveal": 130.948,
           "prompt": "",
           "alt": "現在分母都是五，把分子合在一起，記得保留正負號。",
           "img": "work/solutions/page56/04-12.png",
           "width": 138
         }
       ],
-      "duration": 151.22,
+      "duration": 136.361,
       "video": "work/videos/page56/04.mp4",
       "instruction": "利用配方法求解。",
       "problem": "5x²＋4x－2＝0",
       "compare": [
-        4,
+        3,
         4,
         5
       ]
@@ -619,192 +606,97 @@ lessons[56] = {
       "steps": [
         {
           "eq": "3x^2-2x-3=0",
-          "title": "觀察二次項係數",
-          "desc": "先把常數項和含 x 的項分開。",
+          "title": "觀察原式",
+          "desc": "二次項係數是 3。",
+          "alt": "先看二次項係數，是三。",
+          "prompt": "",
           "start": 0,
           "reveal": 0,
+          "img": "work/solutions/page56/05-new00.png",
+          "width": 171
+        },
+        {
+          "eq": "x^2-\\frac{2}{3}x-1=0",
+          "title": "等式兩邊同除以 3",
+          "desc": "讓二次項係數變成 1。",
+          "alt": "每一項都除以三，一次項係數是負三分之二，常數項是負一。",
           "prompt": "",
-          "alt": "這題用配方法。先看二次項，係數是三。我們要先把它整理成一。",
-          "img": "work/solutions/page56/05-01.png",
-          "width": 191
+          "start": 2.76,
+          "reveal": 2.76,
+          "img": "work/solutions/page56/05-new01.png",
+          "width": 158
         },
         {
-          "eq": "3x^2-2x=3",
-          "title": "減 3 移到右邊",
-          "desc": "減變加，其餘各項保留。",
-          "cue": "－3 → ＋3",
-          "start": 6.97,
-          "reveal": 9.3,
-          "prompt": "先把常數項移到哪裡？",
-          "alt": "減三移到右邊，變成加三。右邊就等於三。",
-          "img": "work/solutions/page56/05-02.png",
-          "width": 144
-        },
-        {
-          "eq": "3\\left(x^2-\\frac{2}{3}x\\right)=3",
-          "title": "提出 3",
-          "desc": "括號展開要能還原左式。",
-          "start": 13.96,
-          "reveal": 17.19,
-          "prompt": "怎麼讓括號內的二次項係數變成一？",
-          "alt": "左邊提出三，原本一次項的係數是負二，在括號裡變成負三分之二。",
-          "img": "work/solutions/page56/05-03.png",
-          "width": 173
-        },
-        {
-          "eq": "x^2-\\frac{2}{3}x=1",
-          "title": "把乘數移到右邊",
-          "desc": "整個括號的乘數移項變除數。",
-          "cue": "× 3 → ÷ 3",
-          "start": 22.94,
-          "reveal": 25.53,
-          "prompt": "移過等號，運算怎麼變？",
-          "alt": "乘三移到右邊，改成除以三。三除以三，得到一。",
-          "img": "work/solutions/page56/05-04.png",
-          "width": 129
-        },
-        {
-          "eq": "(a-b)^2=a^2-2ab+b^2",
-          "title": "看中間項的符號",
-          "desc": "保留減號，選用差的平方公式。",
-          "alt": "先看中間項。這裡是減號，所以用差的平方公式。展開時，兩個交叉項合起來，就是減兩倍的 A 乘以 B。",
+          "eq": "(x+p)^2-q=0",
+          "title": "將右邊移到左邊",
+          "desc": "讓兩式的右邊都是 0。",
+          "alt": "把題目指定的平方形式，右邊的 q 移到左邊，變成減 q。",
           "prompt": "",
-          "img": "work/solutions/page56/05-05.png",
-          "width": 300,
-          "start": 30.87,
-          "reveal": 30.87
+          "start": 8.11,
+          "reveal": 8.11,
+          "img": "work/solutions/page56/05-new02.png",
+          "width": 163
         },
         {
-          "eq": "\\frac{2}{3}\\div 2=\\frac{1}{3}",
-          "title": "拆出公式裡的 2",
-          "desc": "把 2/3 寫成 2 乘以另一個數。",
-          "alt": "先保留減號。把三分之二除以二，得到三分之一。這樣就能拆出公式裡的二。",
-          "prompt": "為什麼要除以二？",
-          "img": "work/solutions/page56/05-06.png",
-          "width": 300,
-          "start": 40.93,
-          "reveal": 42.85
-        },
-        {
-          "eq": "x^2-2\\times x\\times \\frac{1}{3}+\\Box",
-          "title": "改寫一次項",
-          "desc": "只看要配方的部分，方框代表缺項。",
-          "alt": "把中間項改寫成，減二乘以 x，再乘以三分之一。先用方框，標出還缺的那一項。",
+          "eq": "x^2+2px+p^2-q=0",
+          "title": "展開平方",
+          "desc": "一次項係數是 2p。",
+          "alt": "展開括號，一次項係數是兩倍的 p，常數項是 p 平方減 q。",
           "prompt": "",
-          "img": "work/solutions/page56/05-match2.png",
-          "width": 300,
-          "start": 50.66,
-          "reveal": 50.66
+          "start": 13.06,
+          "reveal": 13.06,
+          "img": "work/solutions/page56/05-new03.png",
+          "width": 224
         },
         {
-          "eq": "a^2-2\\times a\\times b+b^2",
-          "title": "上下對照公式",
-          "desc": "藍色對應 a，橘色對應 b。",
-          "alt": "對照上面一行。第一項是 A 的平方。中間是二乘以 A 再乘以 B，前面保留減號。最後的方框對應 B 的平方。",
+          "eq": "2p=-\\frac{2}{3}\\quad\\Rightarrow\\quad p=-\\frac{1}{3}",
+          "title": "比較一次項係數",
+          "desc": "負三分之二除以 2。",
+          "alt": "兩倍的 p 等於負三分之二，所以 p 等於負三分之一。",
           "prompt": "",
-          "img": "work/solutions/page56/05-match3.png",
-          "width": 300,
-          "start": 58.33,
-          "reveal": 58.33
+          "start": 18.4,
+          "reveal": 18.4,
+          "img": "work/solutions/page56/05-new04.png",
+          "width": 246
         },
         {
-          "eq": "a=x\\quad b=\\frac{1}{3}",
-          "title": "找出 a 和 b",
-          "desc": "符號已保留，b 取正數 1/3。",
-          "alt": "看藍色的位置，A 就是 x。再看橘色的位置，B 就是三分之一。",
-          "prompt": "哪個數對應 B？",
-          "img": "work/solutions/page56/05-match4.png",
-          "width": 300,
-          "start": 68.65,
-          "reveal": 70.41
-        },
-        {
-          "eq": "\\Box=b^2=(\\frac{1}{3})^2=\\frac{1}{9}",
-          "title": "方框裡填 b²",
-          "desc": "兩個括號的末項相乘，得到平方。",
-          "alt": "兩個括號的最後一項相乘，才是我們要補的數。所以把三分之一平方，得到九分之一。",
-          "prompt": "方框要填什麼？",
-          "img": "work/solutions/page56/05-match5.png",
-          "width": 300,
-          "start": 76.32,
-          "reveal": 78.12
-        },
-        {
-          "eq": "x^2-\\frac{2}{3}x+\\frac{1}{9}=1+\\frac{1}{9}",
-          "title": "等號兩邊都補上 1/9",
-          "desc": "左邊加 1/9，右邊也要加 1/9，等式才會成立。",
-          "prompt": "左邊補上這個數，右邊呢？",
-          "alt": "為了讓等式成立，右邊也要加上九分之一。看看兩邊紅色的數字，它們是一樣的。",
-          "start": 85.6,
-          "reveal": 92.44,
-          "extra": [
-            {
-              "title": "左邊先補上平方數",
-              "desc": "想一想，右邊該加多少？",
-              "start": 88.34,
-              "eq": "x^2-\\frac{2}{3}x+\\frac{1}{9}=1+?",
-              "alt": "左邊多加了九分之一。右邊要補多少呢？",
-              "width": 211,
-              "img": "work/solutions/page56/05-07-sub1.png"
-            }
-          ],
-          "width": 211,
-          "img": "work/solutions/page56/05-07.png"
-        },
-        {
-          "eq": "(x-\\frac{1}{3})^2=\\frac{10}{9}",
-          "title": "配成完全平方式",
-          "desc": "右邊先通分成分母 9，再相加。",
-          "prompt": "左邊三項可以合成什麼？",
-          "alt": "再看右邊，右邊先通分，分母用九。一加九分之一，得到九分之十。",
-          "start": 99.76,
-          "reveal": 107.38,
-          "extra": [
-            {
-              "title": "左邊寫成括號的平方",
-              "desc": "括號裡用一次項係數的一半。",
-              "start": 102.2,
-              "eq": "(x-\\frac{1}{3})^2=1+\\frac{1}{9}",
-              "alt": "對照剛才的公式，左邊就是 x 減三分之一，整個括號的平方。",
-              "width": 182,
-              "img": "work/solutions/page56/05-08-sub1.png"
-            }
-          ],
-          "width": 148,
-          "img": "work/solutions/page56/05-08.png"
-        },
-        {
-          "eq": "p=-\\frac{1}{3},\\quad q=\\frac{10}{9}",
-          "title": "對照題目的 p 和 q",
-          "desc": "括號裡是加 p，要保留負號。",
-          "start": 114.2,
-          "reveal": 114.2,
+          "eq": "\\frac{1}{9}-q=-1",
+          "title": "比較常數項",
+          "desc": "負三分之一的平方是九分之一。",
+          "alt": "代入後比較常數項，九分之一減 q 等於負一。",
           "prompt": "",
-          "alt": "對照題目的形式。括號內是 x 加 p，所以 p 是負三分之一。右邊的 q 是九分之十。",
-          "img": "work/solutions/page56/05-09.png",
-          "width": 194
+          "start": 22.76,
+          "reveal": 22.76,
+          "img": "work/solutions/page56/05-new05.png",
+          "width": 121
+        },
+        {
+          "eq": "q=\\frac{1}{9}+1=\\frac{10}{9}",
+          "title": "移項求 q",
+          "desc": "將減 q 和負 1 分別移項。",
+          "alt": "移項後，q 等於九分之一加一，就是九分之十。",
+          "prompt": "",
+          "start": 26.82,
+          "reveal": 26.82,
+          "img": "work/solutions/page56/05-new06.png",
+          "width": 143
         },
         {
           "eq": "p+q=-\\frac{3}{9}+\\frac{10}{9}=\\frac{7}{9}",
           "title": "通分後相加",
-          "desc": "分母都改寫成 9。",
-          "start": 122.35,
-          "reveal": 122.35,
+          "desc": "將負三分之一擴分。",
+          "alt": "負三分之一是負九分之三，加九分之十，答案是九分之七。",
           "prompt": "",
-          "alt": "負三分之一通分成負九分之三，再加九分之十，答案就是九分之七。",
-          "img": "work/solutions/page56/05-10.png",
-          "width": 234
+          "start": 31.14,
+          "reveal": 31.14,
+          "img": "work/solutions/page56/05-new07.png",
+          "width": 209
         }
       ],
-      "duration": 128.73,
+      "duration": 36.758,
       "video": "work/videos/page56/05.mp4",
       "instruction": "將方程式化為 (x＋p)²＝q，求 p＋q。",
-      "problem": "3x²－2x－3＝0",
-      "compare": [
-        4,
-        -2,
-        3
-      ]
+      "problem": "3x²－2x－3＝0"
     },
     {
       "name": "自我磨練 4（1）",

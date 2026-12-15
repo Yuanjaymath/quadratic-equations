@@ -191,10 +191,15 @@ function details(u,page){
 }
 // 先把首項係數化為 1，再依整理後的符號套用同一份配方說明。
 function guidedSolution(a,b,c,answer,mode){
+ const common=gcd(gcd(a,b),c)
+ a/=common
+ b/=common
+ c/=common
  const n=b*Math.sign(a),d=abs(a),lhs=poly(d,n,0,d)
  const before=[],after=[]
  const lead=(...args)=>before.push(guidedRow(before.length+1,...args))
  const tail=(...args)=>after.push(guidedRow(before.length+6+after.length,...args))
+ if(common>1)lead(mode==='rhsA'?poly(a,b,0)+' = '+frac(-c):poly(a,b,c)+' = 0','兩邊同除以最大公因數 '+common,'每一項都除以 '+common+'。')
  const symbol=mode==='findP',value=symbol?'−p':frac(-c,a)
  const h=frac(n,2*d),k=frac(b*b,4*d*d),D=b*b-4*a*c
  const sq='(x'+add(n,2*d)+')²'
@@ -246,21 +251,24 @@ function sqrtQ(t){
 function param(t){
  let h=t==='sum'?pick([-2,-1,1,2]):(t==='findP'?-1:1)*pick([1,2,3,4]),k=pick([2,3,5,6,7,8,10].filter(x=>x!==h*h&&x!==2*h*h)),c=h*h-k
  if(t==='findP'){const result=pack('配方後為 '+bracket(1,h)+' = '+k+'，求 p。',poly(1,2*h,0)+' + p = 0',frac(c),
- ['把平方展開，'+poly(1,2*h,h*h)+' = '+k,'把 '+k+' 移到左邊，p = '+h*h+' − '+k+' = '+frac(c)],
+ [bracket(1,h)+' − '+k+' = 0','展開並整理，'+poly(1,2*h,c)+' = 0','比較常數項，p = '+h*h+' − '+k+' = '+frac(c)],
  [frac(h*h),'這是展開括號的常數，還要把右邊的 '+k+' 移回左邊。'],[frac(k-h*h),'減法順序顛倒了。要從左邊的常數減掉右邊的數。'],[frac(h*h+k),'右邊的正數移到左邊時要變成減法。'])
- result.comparison=guidedSolution(1,2*h,-k,result.answer,t)
  return result}
- let sum=t==='sum',a=sum?pick([2,3]):1
+ let sum=t==='sum',a=sum?pick([2,3]):1,z=sum?'q':'k'
  
  c=h*h-k
  let f=(p,q)=>sum?frac(p+q):'p = '+frac(p)+'，k = '+frac(q)
  const result=pack('化成 (x + p)² = '+(sum?'q，求 p + q。':'k，求 p 和 k。'),poly(a,2*a*h,a*c)+' = 0',f(h,k),
- [(a>1?'各項除以 '+a+'，再':'')+'移項，'+poly(1,2*h,0)+' = '+frac(-c),'p = '+frac(2*h)+' ÷ 2 = '+frac(h)+'，('+frac(h)+')² = '+h*h,poly(1,2*h,0)+' + '+h*h+' = '+frac(-c)+' + '+h*h,bracket(1,h)+' = '+k+(sum?'，所以 p + q = '+frac(h)+' + '+k+' = '+frac(h+k):'')],
+ [...(a>1?['同除以最大公因數 '+a+'，得到 '+poly(1,2*h,c)+' = 0']:[]),
+ '(x + p)² − '+z+' = 0',
+ '展開得 x² + 2px + p² − '+z+' = 0',
+ '比較一次項係數，2p = '+frac(2*h)+'，所以 p = '+frac(h),
+ '比較常數項，'+h*h+' − '+z+' = '+frac(c)+'，所以 '+z+' = '+k,
+ sum?'p + q = '+frac(h)+' + '+k+' = '+frac(h+k):f(h,k)],
  [f(-h,k),'比較括號裡的符號。這一步還沒有把 p 移到右邊，應保留一次項係數的正負號。'],
  [f(h,-c),'左邊補了 '+h*h+'，右邊也要補上同一個數，等式才成立。'],
  [f(h,h*h+c),'常數移到右邊時要變號，再加上配方補的數。'],
  [f(2*h,k),'展開 (x + p)² 的一次項係數是 2p，還要除以 2 才得到 p。'],[f(0,k),'你可能只算出 q，最後還要把 p 加回來。'],[f(h,0),'你可能只算出 p，還要加上等號右邊的 q。'])
- result.comparison=guidedSolution(a,2*a*h,a*c,result.answer,t)
  return result
 }
 
@@ -301,13 +309,22 @@ function pool(t){
 }
 const none='無實數解'
 function solve(t,formula,abc){
+ const common=abc.reduce(gcd)
+ if(common>1){
+  const reduced=abc.map(x=>x/common)
+  const result=solve(t,formula,reduced)
+  result.steps.unshift('兩邊同除以最大公因數 '+common+'，得到 '+result.eq)
+  result.eq=['rhsA','direct','formulaR'].includes(t)?poly(abc[0],abc[1],0)+' = '+frac(-abc[2]):
+   t==='repeatR'?coef(abc[0])+'x² + '+abc[2]+' = '+coef(abc[1])+'x':poly(...abc)+' = 0'
+  return result
+ }
  const [a,b,c]=abc,D=b*b-4*a*c,m=2*a,h=frac(b,m),center=frac(-b,m),den=4*a*a
  let eq=poly(a,b,c)+' = 0',steps=[]
  if(['direct','rhsA','formulaR'].includes(t))eq=poly(a,b,0)+' = '+frac(-c)
  if(t==='repeatR')eq=coef(a)+'x² + '+c+' = '+coef(b)+'x'
  if(t==='fraction')eq=poly(a,b,c,c)+' = 0'
  const std=poly(a,b,c)+' = 0'
- if(eq!==std)steps.push((t==='fraction'?'每一項乘以 '+c+' 去分母':'移項變號')+'，得到 '+std)
+ if(eq!==std)steps.push((t==='fraction'?'兩邊同乘以分母的最小公倍數 '+c+' 去分母':'移項變號')+'，得到 '+std)
  const ans=roots(-b,D,m)
  if(formula){
  steps.push('a = '+frac(a)+'，b = '+frac(b)+'，c = '+frac(c),
@@ -404,5 +421,4 @@ $('#lessons').addEventListener('click',e=>{
  const b=e.target.closest('[data-practice]')
  if(b)Practice.open(+b.dataset.practice)
 })
-
 
